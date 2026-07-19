@@ -1,11 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Employee List</title>
+@extends('layouts.master')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+@section('content')
 
 <div class="container mt-5">
 
@@ -40,10 +35,25 @@
                 <td>{{ $employee->department }}</td>
                 <td>{{ $employee->salary }}</td>
                 <td>
-                    <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-warning">
-                        Edit
-                    </a>
-                </td>
+    <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-warning btn-sm">
+        Edit
+    </a>
+
+    <form action="{{ route('employees.destroy', $employee->id) }}"
+          method="POST"
+          style="display:inline;">
+
+        @csrf
+        @method('DELETE')
+
+        <button type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Are you sure you want to delete this employee?')">
+            Delete
+        </button>
+
+    </form>
+</td>
             </tr>
             @endforeach
         </tbody>
@@ -52,5 +62,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection

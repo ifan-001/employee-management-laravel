@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Employee</title>
+@extends('layouts.master')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+@section('content')
 
-<div class="container mt-5">
+<div class="container mt-5 mb-5">
 
     <h2 class="mb-4">Create Employee</h2>
 
@@ -48,5 +43,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection
