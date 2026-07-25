@@ -1,4 +1,9 @@
 @extends('layouts.master')
+@section('page-title', 'Edit Employee')
+
+@section('page-subtitle', 'Update employee information')
+
+@section('content')
 
 @section('content')
 
