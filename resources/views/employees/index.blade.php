@@ -1,70 +1,127 @@
-@extends('layouts.master')
+@extends('layouts.app')
+
+@section('title', 'Employee List')
 @section('page-title', 'Employee List')
-
-@section('page-subtitle', 'Manage all employees')
-
-@section('content')
+@section('page-subtitle', 'Manage your employees')
 
 @section('content')
+<div class="container mt-4">
+    <!-- Search Box -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <form action="{{ route('employees.index') }}" method="GET" class="d-flex">
+                <input type="text"
+                       name="search"
+                       class="form-control me-2"
+                       placeholder="Search by name, email or department..."
+                       value="{{ request('search') }}">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Search
+                </button>
+                @if(request('search'))
+                    <a href="{{ route('employees.index') }}" class="btn btn-secondary ms-2">
+                        <i class="bi bi-x-circle"></i> Clear
+                    </a>
+                @endif
+            </form>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{{ route('employees.create') }}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Add Employee
+            </a>
+        </div>
+    </div>
 
-<div class="container mt-5">
+    <!-- Employee Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle"></i> {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Employee List</h2>
+            @if($employees->count() > 0)
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Avatar</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th width="150">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($employees as $employee)
+                            <tr>
+                                <td>
+                                    <span class="badge bg-secondary">{{ $employee->serial_number }}</span>
+                                </td>
+                                <td>
+                                    @if($employee->avatar)
+                                        <img src="{{ asset('storage/' . $employee->avatar) }}"
+                                             alt="Avatar"
+                                             style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
+                                    @else
+                                        <div style="width: 40px; height: 40px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                    @endif
+                                </td>
+                                <td>{{ $employee->name }}</td>
+                                <td>{{ $employee->email }}</td>
+                                <td>{{ $employee->phone }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ $employee->department }}</span>
+                                </td>
+                                <td>${{ number_format($employee->salary, 2) }}</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ route('employees.edit', $employee) }}"
+                                           class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form action="{{ route('employees.destroy', $employee) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Are you sure you want to delete this employee?')"
+                                              style="display: inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
 
-    <a href="{{ route('employees.create') }}" class="btn btn-primary">
-        + Add Employee
-    </a>
+                <!-- Pagination -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div>
+                        Showing {{ $employees->firstItem() }} to {{ $employees->lastItem() }} of {{ $employees->total() }} employees
+                    </div>
+                    <div>
+                        {{ $employees->links() }}
+                    </div>
+                </div>
+            @else
+                <div class="text-center py-5">
+                    <i class="bi bi-people" style="font-size: 48px; color: #ccc;"></i>
+                    <h5 class="mt-3">No employees found</h5>
+                    <p class="text-muted">Try adjusting your search or add a new employee.</p>
+                </div>
+            @endif
+        </div>
+    </div>
 </div>
-
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Department</th>
-                <th>Salary</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach($employees as $employee)
-            <tr>
-                <td>{{ $employee->id }}</td>
-                <td>{{ $employee->name }}</td>
-                <td>{{ $employee->email }}</td>
-                <td>{{ $employee->phone }}</td>
-                <td>{{ $employee->department }}</td>
-                <td>{{ $employee->salary }}</td>
-                <td>
-    <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-warning btn-sm">
-        Edit
-    </a>
-
-    <form action="{{ route('employees.destroy', $employee->id) }}"
-          method="POST"
-          style="display:inline;">
-
-        @csrf
-        @method('DELETE')
-
-        <button type="submit"
-                class="btn btn-danger btn-sm"
-                onclick="return confirm('Are you sure you want to delete this employee?')">
-            Delete
-        </button>
-
-    </form>
-</td>
-            </tr>
-            @endforeach
-        </tbody>
-
-    </table>
-
-</div>
-
 @endsection

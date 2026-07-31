@@ -1,17 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Management System</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <style>
-
         :root {
             --primary: #2563EB;
             --primary-light: #3B82F6;
@@ -27,12 +23,14 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         html,
         body {
             min-height: 100%;
             font-family: "Segoe UI", sans-serif;
             background: var(--bg);
         }
+
         body {
             overflow-x: hidden;
         }
@@ -45,16 +43,12 @@
         .sidebar {
             width: 220px;
             min-height: 100vh;
-            background: linear-gradient(
-                180deg,
-                var(--dark),
-                var(--dark-2)
-            );
+            background: linear-gradient(180deg, var(--dark), var(--dark-2));
             box-shadow: 4px 0 20px rgba(0, 0, 0, .18);
             flex-shrink: 0;
         }
 
-        .logo { 
+        .logo {
             padding: 22px 12px 20px;
             text-align: center;
             border-bottom: 1px solid rgba(255, 255, 255, .08);
@@ -68,17 +62,11 @@
             text-decoration: none;
         }
 
-        /* Logo Icon */
         .logo-icon {
             width: 52px;
             height: 52px;
             margin: 0 auto 10px;
-            background: linear-gradient(
-                135deg,
-                #2563EB,
-                #3B82F6
-            );
-
+            background: linear-gradient(135deg, #2563EB, #3B82F6);
             border-radius: 14px;
             display: flex;
             align-items: center;
@@ -89,13 +77,11 @@
             transition: all .3s ease;
         }
 
-        /* Logo Hover */
         .logo-link:hover .logo-icon {
             transform: translateY(-2px) scale(1.05);
             box-shadow: 0 10px 22px rgba(37, 99, 235, .35);
         }
 
-        /* Logo Main Text */
         .logo-title {
             color: #ffffff;
             font-size: 18px;
@@ -103,8 +89,6 @@
             line-height: 1.2;
             white-space: nowrap;
         }
-
-        /* Logo Subtitle */
 
         .logo-subtitle {
             color: #94A3B8;
@@ -130,7 +114,6 @@
             transition: all .25s ease;
         }
 
-        /* Sidebar Icons */
         .sidebar a i {
             width: 20px;
             font-size: 17px;
@@ -138,11 +121,9 @@
             transition: all .25s ease;
         }
 
-        /* Sidebar Text */
         .sidebar a span {
             transition: all .25s ease;
         }
-
 
         .sidebar a:hover {
             background: rgba(59, 130, 246, .12);
@@ -195,16 +176,14 @@
             margin-bottom: 18px;
         }
 
-        /* Page Heading */
-
         .page-heading h3 {
             font-size: 17px;
             color: #1E293B;
         }
+
         .page-heading small {
             font-size: 10px;
         }
-
 
         .header-features {
             display: flex;
@@ -212,8 +191,7 @@
             gap: 8px;
         }
 
-        /* Header Menu */
-       .header-menu {
+        .header-menu {
             display: flex;
             align-items: center;
             gap: 5px;
@@ -225,21 +203,131 @@
             border-radius: 7px;
             transition: all .25s ease;
         }
-        /* Header Hover */
+
         .header-menu:hover {
             color: #2563EB;
             background: #EFF6FF;
             transform: translateY(-2px);
             box-shadow: 0 4px 10px rgba(37, 99, 235, .08);
         }
-        /* Header Icons */
+
         .header-menu i {
             font-size: 15px;
             transition: all .25s ease;
         }
-        /* Header Icon Animation */
+
         .header-menu:hover i {
             transform: scale(1.12);
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-button {
+            border: none;
+            background: transparent;
+        }
+
+        .profile-button::after {
+            display: none;
+        }
+
+        .profile-chevron {
+            font-size: 9px !important;
+            margin-left: 2px;
+            transition: transform .25s ease;
+        }
+
+        .profile-button[aria-expanded="true"] .profile-chevron {
+            transform: rotate(180deg);
+        }
+
+        .profile-dropdown-menu {
+            min-width: 230px;
+            margin-top: 10px !important;
+            padding: 8px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, .15);
+            animation: dropdownFade .2s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563EB, #3B82F6);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 2px;
+        }
+
+        .profile-email {
+            font-size: 11px;
+            color: #64748B;
+            word-break: break-word;
+        }
+
+        .profile-dropdown-menu .dropdown-item {
+            padding: 9px 11px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            transition: all .2s ease;
+        }
+
+        .profile-dropdown-menu .dropdown-item:hover {
+            background: #EFF6FF;
+            color: #2563EB;
+        }
+
+        .profile-dropdown-menu .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .profile-dropdown-menu .logout-item {
+            color: #DC2626;
+        }
+
+        .profile-dropdown-menu .logout-item:hover {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .profile-dropdown-menu .dropdown-divider {
+            margin: 6px 0;
         }
 
         .card {
@@ -267,7 +355,6 @@
             width: 7px;
         }
 
-
         ::-webkit-scrollbar-thumb {
             background: var(--primary);
             border-radius: 20px;
@@ -277,31 +364,35 @@
             .sidebar {
                 width: 200px;
             }
+
             .content {
                 padding: 20px;
-
             }
+
             .header-menu span {
                 display: none;
             }
+
             .header-menu {
                 padding: 9px;
             }
-
         }
 
         @media (max-width: 600px) {
             .sidebar {
                 width: 70px;
             }
+
             .logo-title,
             .logo-subtitle,
             .sidebar a span {
                 display: none;
             }
+
             .logo {
                 padding: 20px 5px;
             }
+
             .logo-icon {
                 width: 45px;
                 height: 45px;
@@ -315,7 +406,6 @@
 
             .sidebar a i {
                 font-size: 18px;
-
             }
 
             .content {
@@ -326,146 +416,131 @@
 </head>
 
 <body>
-
-
     <div class="wrapper">
-
-
+        <!-- SIDEBAR -->
         <div class="sidebar">
-
             <div class="logo">
-                <a href="{{ route('home') }}"
-                    class="logo-link">
-
-                    <!-- Logo Icon -->
-                    <div class="logo-icon">
-                        <i class="bi bi-person-workspace"></i>
-                    </div>
-
-                    <!-- Logo Text -->
-                    <div class="logo-title">
-                        Employee
-                    </div>
-                    <div class="logo-subtitle">
-                        Management
-                    </div>
-                    <div class="logo-subtitle">
-                        System
-                    </div>
+                <a href="{{ route('employees.index') }}" class="logo-link">
+                    <div class="logo-icon"><i class="bi bi-person-workspace"></i></div>
+                    <div class="logo-title">Employee</div>
+                    <div class="logo-subtitle">Management</div>
+                    <div class="logo-subtitle">System</div>
                 </a>
             </div>
-
-            <a href="{{ route('dashboard') }}"
-                class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="bi bi-speedometer2"></i>
-                <span>
-                    Dashboard
-                </span>
+                <span>Dashboard</span>
             </a>
-
             <a href="{{ route('employees.index') }}"
-                class="{{ request()->routeIs('employees.*') ? 'active' : '' }}">
+                class="{{ request()->routeIs('employees.index') ? 'active' : '' }}">
                 <i class="bi bi-people-fill"></i>
-                <span>
-                    Employee List
-                </span>
+                <span>Employee List</span>
             </a>
-
             <a href="{{ route('employees.create') }}"
                 class="{{ request()->routeIs('employees.create') ? 'active' : '' }}">
                 <i class="bi bi-person-plus-fill"></i>
-                <span>
-                    Add Employee
-                </span>
+                <span>Add Employee</span>
             </a>
         </div>
-
+        <!-- MAIN CONTENT -->
         <div class="content">
-
+            <!-- HEADER -->
             <header>
                 <div class="d-flex justify-content-between align-items-center">
-                    <!-- PAGE TITLE -->
                     <div class="page-heading">
-                        <h3 class="fw-bold mb-1">
-                            @yield('page-title', 'Dashboard')
-                        </h3>
-                        
-                        <div class="page-heading">
-
-                        <h3 class="fw-bold mb-1">
-
-                            @yield('page-title', 'Dashboard')
-
-                        </h3>
-
-                        <small class="text-muted">
-
-                            @yield('page-subtitle', 'Dashboard Overview')
-
-                        </small>
-
+                        <h3 class="fw-bold mb-1">@yield('page-title', 'Dashboard')</h3>
+                        <small class="text-muted">@yield('page-subtitle', 'Dashboard Overview')</small>
                     </div>
-                    </div>
-
                     <div class="header-features">
-                        <!-- SEARCH -->
-                        <div class="header-menu">
+                        <a href="{{ route('employees.index') }}" class="header-menu text-decoration-none">
                             <i class="bi bi-search"></i>
-                            <span>
-                                Search
-                            </span>
-                        </div>
-                        <!-- NOTIFICATIONS -->
+                            <span>Search</span>
+                        </a>
                         <div class="header-menu">
                             <i class="bi bi-bell"></i>
-                            <span>
-                                Notifications
-                            </span>
+                            <span>Notifications</span>
                         </div>
-                        <!-- MESSAGES -->
                         <div class="header-menu">
                             <i class="bi bi-chat-dots"></i>
-                            <span>
-                                Messages
-                            </span>
+                            <span>Messages</span>
                         </div>
-                        <!-- SETTINGS -->
                         <div class="header-menu">
                             <i class="bi bi-gear"></i>
-                            <span>
-                                Settings
-                            </span>
+                            <span>Settings</span>
                         </div>
-
-                        <!-- PROFILE -->
-                        <div class="header-menu">
-                            <i class="bi bi-person-circle"></i>
-                            <span>
-                                Profile
-                            </span>
+                        <!-- PROFILE DROPDOWN -->
+                        <div class="dropdown profile-dropdown">
+                            <button class="header-menu profile-button" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                                @auth
+                                    <span>{{ Auth::user()->name }}</span>
+                                @else
+                                    <span>Profile</span>
+                                @endauth
+                                <i class="bi bi-chevron-down profile-chevron"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu">
+                                @auth
+                                    <li>
+                                        <div class="profile-header">
+                                            <div class="profile-avatar"><i class="bi bi-person-fill"></i></div>
+                                            <div>
+                                                <div class="profile-name">{{ Auth::user()->name }}</div>
+                                                <div class="profile-email">{{ Auth::user()->email }}</div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('dashboard') }}">
+                                            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('employees.index') }}">
+                                            <i class="bi bi-people-fill me-2"></i>Employee List
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item logout-item">
+                                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                            </button>
+                                        </form>
+                                    </li>
+                                @else
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('login') }}">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('register') }}">
+                                            <i class="bi bi-person-plus me-2"></i>Register
+                                        </a>
+                                    </li>
+                                @endauth
+                            </ul>
                         </div>
-
                     </div>
-
                 </div>
-
             </header>
-
-
+            <!-- PAGE CONTENT -->
             @yield('content')
-
         </div>
-
     </div>
-
+    <!-- FOOTER -->
     <footer>
-        © {{ date('Y') }}
-        Employee Management System.
-        All Rights Reserved.
+        © {{ date('Y') }} Employee Management System. All Rights Reserved.
     </footer>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 
 </html>

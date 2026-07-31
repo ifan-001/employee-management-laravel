@@ -1,233 +1,95 @@
-@extends('layouts.master')
+@extends('layouts.app')
+
+@section('title', 'Dashboard')
 @section('page-title', 'Dashboard')
-
-@section('page-subtitle', 'Dashboard Overview')
-
-@section('content')
+@section('page-subtitle', 'Welcome to Employee Management System')
 
 @section('content')
-<h2 class="mb-3 fw-bold dashboard-title">
-
-    Dashboard
-
-</h2>
-
-<div class="row g-3">
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm dashboard-card">
-
-            <div class="card-body text-center">
-
-
-                <!-- ICON -->
-
-                <i class="bi bi-people-fill dashboard-icon text-primary"></i>
-
-
-                <!-- TITLE -->
-
-                <h5 class="mt-2 mb-1">
-
-                    Total Employees
-                </h5>
-                <!-- TOTAL COUNT -->
-
-                <h2 class="mb-0 fw-bold">
-
-                    {{ \App\Models\Employee::count() }}
-
-                </h2>
-
-
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Employees</h5>
+                    <h2>{{ \App\Models\Employee::count() }}</h2>
+                </div>
             </div>
-
         </div>
 
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm dashboard-card">
-
-            <div class="card-body text-center">
-
-
-                <!-- ICON -->
-
-                <i class="bi bi-person-plus-fill dashboard-icon text-success"></i>
-
-
-                <!-- TITLE -->
-
-                <h5 class="mt-2 mb-1">
-
-                    Add Employee
-
-                </h5>
-
-
-                <!-- BUTTON -->
-
-                <a href="{{ route('employees.create') }}"
-                    class="btn btn-success btn-sm mt-2">
-
-                    <i class="bi bi-plus-circle me-1"></i>
-
-                    Add Now
-
-                </a>
-
-
+        <div class="col-md-3 mb-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Departments</h5>
+                    <h2>{{ \App\Models\Employee::distinct('department')->count('department') }}</h2>
+                </div>
             </div>
-
         </div>
 
-    </div>
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm dashboard-card">
-
-            <div class="card-body text-center">
-
-
-                <!-- ICON -->
-
-                <i class="bi bi-table dashboard-icon text-warning"></i>
-
-
-                <!-- TITLE -->
-
-                <h5 class="mt-2 mb-1">
-
-                    Employee List
-
-                </h5>
-
-
-                <!-- BUTTON -->
-
-                <a href="{{ route('employees.index') }}"
-                    class="btn btn-primary btn-sm mt-2">
-
-                    <i class="bi bi-eye me-1"></i>
-
-                    View List
-
-                </a>
-
-
+        <div class="col-md-3 mb-4">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Salary</h5>
+                    <h2>${{ number_format(\App\Models\Employee::sum('salary'), 0) }}</h2>
+                </div>
             </div>
-
         </div>
 
+        <div class="col-md-3 mb-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Recent Joined</h5>
+                    <h2>{{ \App\Models\Employee::latest()->take(5)->count() }}</h2>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{{ route('employees.create') }}" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Add New Employee
+                    </a>
+                    <a href="{{ route('employees.index') }}" class="btn btn-success">
+                        <i class="bi bi-people-fill"></i> View All Employees
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-</div>
-
-<style>
-
-    /* Dashboard Title */
-
-    .dashboard-title {
-
-        font-size: 22px;
-
-        color: #1E293B;
-
-    }
-
-    .dashboard-card {
-
-        border-radius: 10px;
-
-        min-height: 150px;
-
-        transition: all .3s ease;
-
-    }
-
-
-    .dashboard-card .card-body {
-
-        padding: 20px 15px;
-
-    }
-
-
-    /* Dashboard Icons */
-
-    .dashboard-icon {
-
-        font-size: 34px;
-
-        display: inline-block;
-
-        transition: all .3s ease;
-
-    }
-
-
-    /* Card Title */
-
-    .dashboard-card h5 {
-
-        font-size: 15px;
-
-        font-weight: 600;
-
-        color: #334155;
-
-    }
-
-
-    /* Total Employee Number */
-
-    .dashboard-card h2 {
-
-        font-size: 24px;
-
-        color: #1E293B;
-
-    }
-
-
-    /* Button */
-
-    .dashboard-card .btn {
-
-        font-size: 12px;
-
-        padding: 6px 12px;
-
-        border-radius: 6px;
-
-    }
-
-
-    /* Hover Effect */
-
-    .dashboard-card:hover {
-
-        transform: translateY(-4px);
-
-        box-shadow: 0 10px 25px rgba(0, 0, 0, .08) !important;
-
-    }
-
-
-    /* Icon Hover */
-
-    .dashboard-card:hover .dashboard-icon {
-
-        transform: scale(1.08);
-
-    }
-
-</style>
-
-
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Employees</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (\App\Models\Employee::latest()->take(5)->get() as $employee)
+                                <tr>
+                                    <td>{{ $employee->name }}</td>
+                                    <td>{{ $employee->email }}</td>
+                                    <td>{{ $employee->department }}</td>
+                                    <td>${{ number_format($employee->salary, 2) }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
