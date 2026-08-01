@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -10,34 +11,23 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Welcome Page
-// Home Page
-Route::get('/', function () {
-    return redirect()->route('dashboard');
-});
-
-
-// Dashboard
-// Dashboard
-// Dashboard
-// Home/Welcome Page
+// Home / Welcome Page
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Dashboard (Protected)
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
+// Dashboard Route (Protected)
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
-
-// Authenticated User Routes
+// Routes available only to authenticated users
 Route::middleware('auth')->group(function () {
 
-    // Employee Management CRUD
+    // Employee Management CRUD routes
     Route::resource('employees', EmployeeController::class);
 
-    // Profile Routes
+    // Profile management routes
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -46,9 +36,7 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
-
 });
 
-
-// Authentication Routes
-require __DIR__.'/auth.php';
+// Authentication routes provided by Laravel Breeze
+require __DIR__ . '/auth.php';

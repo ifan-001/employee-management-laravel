@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Storage;
 
 class EmployeeController extends Controller
 {
+    /**
+     * Display the employee list with search and pagination.
+     */
     public function index()
     {
         $search = request('search');
@@ -18,45 +21,58 @@ class EmployeeController extends Controller
                     ->orWhere('email', 'like', '%' . $search . '%')
                     ->orWhere('department', 'like', '%' . $search . '%');
             })
-            ->orderBy('serial_number', 'asc')  
+            ->orderBy('serial_number', 'asc')
             ->paginate(5)
             ->appends(request()->query());
 
         return view('employees.index', compact('employees', 'search'));
     }
 
+    /**
+     * Show the form for creating a new employee.
+     */
     public function create()
     {
         return view('employees.create');
     }
 
+    /**
+     * Store a newly created employee.
+     */
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric|digits:11',
-            'department' => 'required',
-            'salary' => 'required|numeric',
-            'avatar' => 'nullable|file|mimes:jpeg,png,jpg,gif',
-        ], [
-            'phone.digits' => 'Phone number must be exactly 11 digits.',
-            'phone.numeric' => 'Phone number must contain only numbers.',
-            'phone.required' => 'Phone number is required.',
-            'name.required' => 'Name is required.',
-            'email.required' => 'Email is required.',
-            'email.email' => 'Please enter a valid email address.',
-            'department.required' => 'Department is required.',
-            'salary.required' => 'Salary is required.',
-            'salary.numeric' => 'Salary must be a number.',
-            'avatar.mimes' => 'Only JPG, PNG, GIF images are allowed.',
-        ]);
+        $request->validate(
+            [
+                'name' => 'required',
+                'email' => 'required|email',
+                'phone' => 'required|numeric|digits:11',
+                'department' => 'required',
+                'salary' => 'required|numeric',
+                'avatar' => 'nullable|file|mimes:jpeg,png,jpg,gif',
+            ],
+            [
+                'phone.digits' => 'Phone number must be exactly 11 digits.',
+                'phone.numeric' => 'Phone number must contain only numbers.',
+                'phone.required' => 'Phone number is required.',
+                'name.required' => 'Name is required.',
+                'email.required' => 'Email is required.',
+                'email.email' => 'Please enter a valid email address.',
+                'department.required' => 'Department is required.',
+                'salary.required' => 'Salary is required.',
+                'salary.numeric' => 'Salary must be a number.',
+                'avatar.mimes' => 'Only JPG, PNG, GIF images are allowed.',
+            ]
+        );
 
+        // Upload the employee avatar if a file was provided.
         $avatarPath = null;
+
         if ($request->hasFile('avatar')) {
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+            $avatarPath = $request->file('avatar')
+                ->store('avatars', 'public');
         }
 
+        // Create the employee record.
         Employee::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -64,75 +80,97 @@ class EmployeeController extends Controller
             'department' => $request->department,
             'salary' => $request->salary,
             'avatar' => $avatarPath,
-            // serial_number automatically set in model
+            // serial_number is automatically handled by the Employee model.
         ]);
 
-        return redirect()->route('employees.index')
+        return redirect()
+            ->route('employees.index')
             ->with('success', 'Employee created successfully!');
     }
 
+    /**
+     * Show the form for editing an existing employee.
+     */
     public function edit(Employee $employee)
     {
         return view('employees.edit', compact('employee'));
     }
 
+    /**
+     * Update an existing employee.
+     */
     public function update(Request $request, Employee $employee)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email',
-            'phone' => 'required|numeric|digits:11',
-            'department' => 'required',
-            'salary' => 'required|numeric',
-            'avatar' => 'nullable|file|mimes:jpeg,png,jpg,gif',
-        ], [
-            'phone.digits' => 'Phone number must be exactly 11 digits.',
-            'phone.numeric' => 'Phone number must contain only numbers.',
-            'phone.required' => 'Phone number is required.',
-            'name.required' => 'Name is required.',
-            'email.required' => 'Email is required.',
-            'email.email' => 'Please enter a valid email address.',
-            'department.required' => 'Department is required.',
-            'salary.required' => 'Salary is required.',
-            'salary.numeric' => 'Salary must be a number.',
-            'avatar.mimes' => 'Only JPG, PNG, GIF images are allowed.',
-        ]);
+        $request->validate(
+            [
+                'name' => 'required',
+                'email' => 'required|email',
+                'phone' => 'required|numeric|digits:11',
+                'department' => 'required',
+                'salary' => 'required|numeric',
+                'avatar' => 'nullable|file|mimes:jpeg,png,jpg,gif',
+            ],
+            [
+                'phone.digits' => 'Phone number must be exactly 11 digits.',
+                'phone.numeric' => 'Phone number must contain only numbers.',
+                'phone.required' => 'Phone number is required.',
+                'name.required' => 'Name is required.',
+                'email.required' => 'Email is required.',
+                'email.email' => 'Please enter a valid email address.',
+                'department.required' => 'Department is required.',
+                'salary.required' => 'Salary is required.',
+                'salary.numeric' => 'Salary must be a number.',
+                'avatar.mimes' => 'Only JPG, PNG, GIF images are allowed.',
+            ]
+        );
 
-        // Handle Avatar Upload
+        // Replace the old avatar when a new one is uploaded.
         if ($request->hasFile('avatar')) {
-            // Delete old image
-            if ($employee->avatar && Storage::disk('public')->exists($employee->avatar)) {
+
+            if (
+                $employee->avatar &&
+                Storage::disk('public')->exists($employee->avatar)
+            ) {
                 Storage::disk('public')->delete($employee->avatar);
             }
 
-            // Store new image
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
-            $employee->avatar = $avatarPath;
+            $employee->avatar = $request->file('avatar')
+                ->store('avatars', 'public');
         }
 
-        // Update other fields
+        // Update employee information.
         $employee->name = $request->name;
         $employee->email = $request->email;
         $employee->phone = $request->phone;
         $employee->department = $request->department;
         $employee->salary = $request->salary;
+
         $employee->save();
 
-        return redirect()->route('employees.index')
+        return redirect()
+            ->route('employees.index')
             ->with('success', 'Employee updated successfully!');
     }
 
+    /**
+     * Delete an employee and their associated avatar.
+     */
     public function destroy(Employee $employee)
     {
-        // Delete avatar if exists
-        if ($employee->avatar && Storage::disk('public')->exists($employee->avatar)) {
+        // Remove the employee avatar from storage before deleting the record.
+        if (
+            $employee->avatar &&
+            Storage::disk('public')->exists($employee->avatar)
+        ) {
             Storage::disk('public')->delete($employee->avatar);
         }
 
-        // Delete employee (serial_number will be auto-updated in model)
+        // Delete the employee record.
+        // Serial numbers are automatically handled by the Employee model.
         $employee->delete();
 
-        return redirect()->route('employees.index')
+        return redirect()
+            ->route('employees.index')
             ->with('success', 'Employee deleted successfully!');
     }
 }

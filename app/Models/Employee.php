@@ -9,6 +9,9 @@ class Employee extends Model
 {
     use HasFactory;
 
+    /**
+     * Fields that can be mass assigned.
+     */
     protected $fillable = [
         'name',
         'email',
@@ -16,21 +19,29 @@ class Employee extends Model
         'department',
         'salary',
         'avatar',
-        'serial_number'
+        'serial_number',
     ];
 
-    // Serial Number Auto Generate
+    /**
+     * Configure employee model events.
+     */
     protected static function booted()
     {
+        // Automatically generate the next serial number
+        // when a new employee is created.
         static::creating(function ($employee) {
             $lastSerial = Employee::max('serial_number') ?? 0;
+
             $employee->serial_number = $lastSerial + 1;
         });
 
+        // Reorder serial numbers after an employee is deleted.
         static::deleted(function ($employee) {
-            // Delete হলে পরের গুলোর serial_number আপডেট হবে
-            Employee::where('serial_number', '>', $employee->serial_number)
-                ->decrement('serial_number');
+            Employee::where(
+                'serial_number',
+                '>',
+                $employee->serial_number
+            )->decrement('serial_number');
         });
     }
 }
