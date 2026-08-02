@@ -89,6 +89,34 @@ Before running the project, make sure the following are installed:
 
 Follow the steps below to run this project locally.
 
+## Screenshots
+
+The following screenshots demonstrate the main features and user interface of the Employee Management System.
+
+### Employee List
+
+[View Employee List Screenshot](screenshots/employee-list.png)
+
+![Employee List](screenshots/employee-list.png)
+
+### Add Employee
+
+[View Add Employee Screenshot](screenshots/add-employee.png)
+
+![Add Employee](screenshots/add-employee.png)
+
+### Edit Employee
+
+[View Edit Employee Screenshot](screenshots/edit-employee.png)
+
+![Edit Employee](screenshots/edit-employee.png)
+
+### Dashboard 
+
+[View Dashboard Screenshot](screenshots/dashboard.png)
+
+![Employee Management Dashboard](screenshots/dashboard.png)
+
 ### 1. Clone the Repository
 
 ```bash
